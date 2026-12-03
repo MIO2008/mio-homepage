@@ -95,6 +95,14 @@ export async function generateMetadata({ params }: ProductPageProps) {
   return {
     title: "seoTitle" in product ? product.seoTitle : `${product.title} | MIO MYUNG IN Optics CO.,LTD.`,
     description: "seoDescription" in product ? product.seoDescription : product.summary,
+    openGraph: {
+      title: "seoTitle" in product ? product.seoTitle : `${product.title} | MIO MYUNG IN Optics CO.,LTD.`,
+      description: "seoDescription" in product ? product.seoDescription : product.summary,
+      url: `${SITE_URL}/products/${slug}/`,
+      type: "website",
+      locale: "ko_KR",
+      images: [{ url: product.image, alt: product.title }]
+    },
     alternates: productLanguageRoutes[slug]
       ? {
           canonical: `${SITE_URL}${productLanguageRoutes[slug].ko}`,
