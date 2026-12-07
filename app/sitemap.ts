@@ -6,6 +6,8 @@ export const dynamic = "force-static";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL;
 
+const canonicalUrl = (path: string) => new URL(path.endsWith("/") ? path : `${path}/`, siteUrl).toString();
+
 const routes = [
   { path: "/", priority: 1, languages: { ko: "/", en: "/en" } },
   { path: "/en", priority: 1, languages: { ko: "/", en: "/en" } },
@@ -31,14 +33,14 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [...routes.map(route => ({...route, languages: route.languages ?? (languagePairs[route.path] ? { ko: route.path, en: languagePairs[route.path] } : undefined)})), ...englishExtraPages.map(page => ({path: `/en/${page.slug}`, priority: 0.7, languages: { ko: page.koHref, en: `/en/${page.slug}` }}))].map((route) => ({
-    url: new URL(route.path, siteUrl).toString(),
+    url: canonicalUrl(route.path),
     changeFrequency: "monthly",
     priority: route.priority,
     alternates: route.languages
       ? {
           languages: {
-            ko: new URL(route.languages.ko, siteUrl).toString(),
-            en: new URL(route.languages.en, siteUrl).toString()
+            ko: canonicalUrl(route.languages.ko),
+            en: canonicalUrl(route.languages.en)
           }
         }
       : undefined
