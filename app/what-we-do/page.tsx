@@ -1,21 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SITE_URL } from "../content/site";
-
-const processImages = [
-  {
-    title: "Dicing / E-beam Coating",
-    image: "/assets/what-we-do-processes-no-labels.jpg",
-    alt: "Dicing and E-beam coating process",
-    description: "정밀 절단과 E-beam 진공 증착 공정을 한눈에 볼 수 있도록 구성한 공정 이미지입니다."
-  },
-  {
-    title: "Mass-Produced Products Characteristic Graph",
-    image: "/assets/what-we-do-data-sheet.jpg",
-    alt: "Mass-produced products characteristic graph data sheet",
-    description: "AR coating, IR CUT, UV CUT, Band pass 등 양산 제품의 대표 특성 데이터를 정리한 자료입니다."
-  }
-];
 
 const processSteps = [
   {
@@ -41,8 +25,7 @@ export const metadata = {
     description: "정밀 Dicing, E-beam 진공 증착과 양산 제품의 광학 특성 검증 공정을 소개합니다.",
     url: `${SITE_URL}/what-we-do/`,
     type: "website",
-    locale: "ko_KR",
-    images: [{ url: "/assets/what-we-do-processes-no-labels.jpg", alt: "Dicing and E-beam coating process" }]
+    locale: "ko_KR"
   }
 };
 
@@ -78,17 +61,17 @@ export default function WhatWeDoPage() {
         </div>
 
         <div className="what-detail-gallery">
-          {processImages.map((item) => (
-            <article className="what-detail-card" key={item.title}>
-              <div className="what-detail-image">
-                <Image src={item.image} alt={item.alt} fill priority={item.image === "/assets/what-we-do-processes-no-labels.jpg"} sizes="(max-width: 900px) 100vw, 1120px" />
-              </div>
-              <div className="what-detail-card-copy">
-                <h2>{item.title}</h2>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          ))}
+          <article className="what-detail-card">
+            <div className="what-detail-card-copy">
+              <h2>제품 및 생산 기술</h2>
+              <p>공정별 상세 서비스와 생산설비를 확인하실 수 있습니다.</p>
+              <ul>
+                <li><Link href="/products/dicing/">글라스 다이싱 및 정밀 절단</Link></li>
+                <li><Link href="/products/coating/">E-Beam 증착코팅 및 광학 박막 코팅</Link></li>
+                <li><Link href="/technology/equipment/">생산 및 측정 설비</Link></li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
     </main>
