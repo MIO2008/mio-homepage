@@ -35,14 +35,14 @@ export default function SiteHome({ content }: SiteHomeProps) {
           <div className="section-inner company-grid">
             <div className="company-heading">
               <p className="section-kicker">{content.about.kicker}</p>
-              <h1>
+              <h2>
                 {content.about.titleLines.map((line, index) => (
                   <span key={line}>
                     {line}
                     {index < content.about.titleLines.length - 1 ? <br /> : null}
                   </span>
                 ))}
-              </h1>
+              </h2>
             </div>
             <div className="greeting-copy">
               {content.about.paragraphs.map((paragraph) => (
