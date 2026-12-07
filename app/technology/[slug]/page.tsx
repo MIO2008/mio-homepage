@@ -1,3 +1,4 @@
+import CustomManufacturing from "../../components/CustomManufacturing";
 import Image from "next/image";
 import { languagePairs } from "../../content/english-pages";
 import Facilities from "../../components/Facilities";
@@ -103,6 +104,7 @@ export default async function TechnologyDetailPage({ params }: TechnologyPagePro
     notFound();
   }
 
+  if (slug === "custom-production") return <CustomManufacturing />;
   if (slug === "equipment" || slug === "measurement") {
     return <Facilities initialCategory={slug === "measurement" ? "measure" : "process"} />;
   }
