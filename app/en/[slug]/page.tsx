@@ -1,3 +1,4 @@
+import CustomManufacturing from "../../components/CustomManufacturing";
 import Facilities from "../../components/Facilities";
 import CoatingProcess from "../../components/CoatingProcess";
 import EnglishOverview from "../../components/EnglishOverview";
@@ -54,6 +55,7 @@ export async function generateMetadata({ params }: EnglishPageProps): Promise<Me
 
 export default async function EnglishDetailPage({ params }: EnglishPageProps) {
   const { slug } = await params;
+  if (slug === "custom-production") return <CustomManufacturing english />;
   if (slug === "coating" || slug === "dicing") {
     return <ServiceDetail slug={slug} english />;
   }
