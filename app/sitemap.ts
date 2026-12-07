@@ -9,7 +9,6 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL;
 const routes = [
   { path: "/", priority: 1, languages: { ko: "/", en: "/en" } },
   { path: "/en", priority: 1, languages: { ko: "/", en: "/en" } },
-  { path: "/what-we-do", priority: 0.7 },
   { path: "/about/greeting", priority: 0.7, languages: { ko: "/about/greeting", en: "/en/about" } },
   { path: "/about/certifications", priority: 0.6 },
   { path: "/about/location", priority: 0.7 },
