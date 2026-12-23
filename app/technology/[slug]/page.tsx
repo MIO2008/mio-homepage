@@ -1,5 +1,6 @@
 import CustomManufacturing from "../../components/CustomManufacturing";
 import Image from "next/image";
+import { pageMetadata } from "../../content/seo";
 import { languagePairs } from "../../content/english-pages";
 import Facilities from "../../components/Facilities";
 import SiteHeader from "../../components/SiteHeader";
@@ -88,12 +89,10 @@ export async function generateMetadata({ params }: TechnologyPageProps) {
     return {};
   }
 
-  return {
-    title: `${page.label} | MIO MYUNG IN Optics CO.,LTD.`,
-    ...(["equipment", "measurement"].includes(slug) ? { alternates: { canonical: "/technology/equipment/" } } : {}),
-    alternates: { canonical: `/technology/${slug === "measurement" ? "equipment" : slug}/`, languages: { ko: `/technology/${slug === "measurement" ? "equipment" : slug}/`, en: `${languagePairs[`/technology/${slug}`]}/` } },
-    description: page.summary
-  };
+  const path = `/technology/${slug === "measurement" ? "equipment" : slug}`;
+  const title = slug === "custom-production" ? "광학코팅·다이싱 맞춤제작 안내 | 주식회사 명인" : slug === "measurement" ? "설비현황 | MIO MYUNG IN Optics CO.,LTD." : `${page.label} | MIO MYUNG IN Optics CO.,LTD.`;
+  const description = slug === "measurement" ? technologyPages.find(item => item.slug === "equipment")!.summary : page.summary;
+  return pageMetadata(title, description, path, languagePairs[path]);
 }
 
 export default async function TechnologyDetailPage({ params }: TechnologyPageProps) {

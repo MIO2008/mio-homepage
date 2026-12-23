@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import SiteHeader from "../../components/SiteHeader";
 import ServiceDetail from "../../components/ServiceDetail";
 import { languagePairs } from "../../content/english-pages";
-import { SITE_URL } from "../../content/site";
+import { pageMetadata } from "../../content/seo";
 
 const products = [
   {
     slug: "custom",
     title: "맞춤제작",
+    seoTitle: "광학 부품 맞춤제작 | 주식회사 명인",
     image: "/assets/what-we-do-processes-no-labels.jpg",
     summary: "고객이 요구하는 규격, 광학 특성, 적용 환경에 맞춰 광학 부품 제작 조건을 설계하고 생산합니다.",
     features: ["Custom specification review", "Optical performance target setup", "Prototype and production support"],
@@ -18,7 +19,7 @@ const products = [
   {
     slug: "coating",
     title: "COATING",
-    seoTitle: "증착코팅·AR 코팅 | 주식회사 명인",
+    seoTitle: "광학코팅·E-Beam 증착코팅·AR 코팅 | 주식회사 명인",
     seoDescription: "E-Beam 진공 증착 기반의 증착코팅과 AR 코팅 등 광학 박막 코팅으로 투과율, 반사율, 파장 특성을 제어합니다.",
     image: "/assets/technology-coating-equipment.jpg",
     summary: "E-beam 진공 증착 기반의 광학 박막 코팅으로 투과율, 반사율, 파장 특성을 정밀하게 제어합니다.",
@@ -28,7 +29,7 @@ const products = [
   {
     slug: "dicing",
     title: "DICING",
-    seoTitle: "글라스 다이싱·정밀 절단 | 주식회사 명인",
+    seoTitle: "글라스 다이싱·유리 정밀 절단 | 주식회사 명인",
     seoDescription: "광학 및 전자 부품 소재의 글라스 다이싱과 정밀 절단을 진행하고, 요구 조건에 따라 치수와 외관을 확인합니다.",
     image: "/assets/technology-dicing-equipment.jpg",
     summary: "광학 및 전자 부품 소재를 목적 규격에 맞춰 정밀 절단하고, 치수와 외관을 안정적으로 검증합니다.",
@@ -48,6 +49,7 @@ const products = [
   {
     slug: "filter",
     title: "Filter",
+    seoTitle: "광학필터·IR CUT | 주식회사 명인",
     image: "/assets/detail-filter-welding-no-otos.jpg",
     summary: "목적 파장 대역에 맞춰 투과와 차단 특성을 제어하는 필터 제품으로, 산업용 광학 시스템에 적용됩니다.",
     features: ["Band control", "IR / visible spectrum response", "Stable coating performance"],
@@ -56,6 +58,7 @@ const products = [
   {
     slug: "window",
     title: "Window",
+    seoTitle: "광학 윈도우 | 주식회사 명인",
     image: "/assets/product-window-lens.jpg",
     summary: "광 경로를 보호하면서 투과 성능을 유지하는 윈도우 제품으로, 다양한 장비 환경에 맞춰 제작합니다.",
     features: ["Clear optical transmission", "Protective optical surface", "Dimensional customization"],
@@ -64,6 +67,7 @@ const products = [
   {
     slug: "prism",
     title: "Prism",
+    seoTitle: "광학 프리즘 | 주식회사 명인",
     image: "/assets/product-prism-color.jpg",
     summary: "광 분리와 방향 제어가 필요한 장비에 적용되는 프리즘 제품으로, 정밀 가공과 코팅 조건을 함께 관리합니다.",
     features: ["Light path control", "Precision angle processing", "Coating compatibility"],
@@ -92,22 +96,12 @@ export async function generateMetadata({ params }: ProductPageProps) {
     return {};
   }
 
-  return {
-    title: "seoTitle" in product ? product.seoTitle : `${product.title} | MIO MYUNG IN Optics CO.,LTD.`,
-    description: "seoDescription" in product ? product.seoDescription : product.summary,
-    alternates: productLanguageRoutes[slug]
-      ? {
-          canonical: `${SITE_URL}${productLanguageRoutes[slug].ko}`,
-          languages: {
-            ko: `${SITE_URL}${productLanguageRoutes[slug].ko}`,
-            en: `${SITE_URL}${productLanguageRoutes[slug].en}`
-          }
-        }
-      : {
-          canonical: `${SITE_URL}/products/${slug}`,
-          languages: { ko: `${SITE_URL}/products/${slug}`, en: `${SITE_URL}${languagePairs[`/products/${slug}`]}` }
-        }
-  };
+  const path = `/products/${slug}`;
+  return pageMetadata(
+    product.seoTitle ?? `${product.title} | 주식회사 명인`,
+    product.seoDescription ?? product.summary,
+    path, languagePairs[path]
+  );
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {

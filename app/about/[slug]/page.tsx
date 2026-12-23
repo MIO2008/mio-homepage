@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../components/SiteHeader";
 import { languagePairs } from "../../content/english-pages";
-import { SITE_URL } from "../../content/site";
+import { pageMetadata } from "../../content/seo";
 
 const pages = [
   {
@@ -76,23 +76,8 @@ export async function generateMetadata({ params }: AboutPageProps) {
 
   const pageTitle = slug === "greeting" ? "회사소개 | 주식회사 명인" : `${page.label} | MIO MYUNG IN Optics CO.,LTD.`;
 
-  return {
-    title: pageTitle,
-    description: page.lead,
-    alternates:
-      slug === "greeting"
-        ? {
-            canonical: `${SITE_URL}/about/greeting`,
-            languages: {
-              ko: `${SITE_URL}/about/greeting`,
-              en: `${SITE_URL}/en/about`
-            }
-          }
-        : {
-            canonical: `${SITE_URL}/about/${slug}`,
-            languages: { ko: `${SITE_URL}/about/${slug}`, en: `${SITE_URL}${languagePairs[`/about/${slug}`]}` }
-          }
-  };
+  const path = `/about/${slug}`;
+  return pageMetadata(pageTitle, page.lead, path, languagePairs[path]);
 }
 
 export default async function AboutDetailPage({ params }: AboutPageProps) {
