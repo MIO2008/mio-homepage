@@ -3,13 +3,14 @@ import Facilities from "../../components/Facilities";
 import CoatingProcess from "../../components/CoatingProcess";
 import EnglishOverview from "../../components/EnglishOverview";
 import { englishExtraPages } from "../../content/english-pages";
+import { pageMetadata } from "../../content/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../components/SiteHeader";
 import ServiceDetail from "../../components/ServiceDetail";
-import { englishDetailPages, getEnglishDetailPage, SITE_URL } from "../../content/site";
+import { englishDetailPages, getEnglishDetailPage } from "../../content/site";
 
 type EnglishPageProps = {
   params: Promise<{ slug: string }>;
@@ -22,35 +23,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: EnglishPageProps): Promise<Metadata> {
   const { slug } = await params;
   const extra = englishExtraPages.find(page => page.slug === slug);
-  if (extra) return { title: `${extra.title} | MIO OPTICS`, description: extra.summary, alternates: { canonical: `${SITE_URL}/en/${slug}/`, languages: { ko: `${SITE_URL}${extra.koHref}/`, en: `${SITE_URL}/en/${slug}/` } } };
-  const page = getEnglishDetailPage(slug);
-
-  if (!page) {
-    return {};
+  if (extra) {
+    const title = slug === "custom-production" ? "Custom Coating & Dicing Requirements | MIO OPTICS" : `${extra.title} | MIO OPTICS`;
+    return pageMetadata(title, extra.summary, extra.koHref, `/en/${slug}`, "en");
   }
-
-  const enUrl = `${SITE_URL}/en/${page.slug}`;
-  const koUrl = `${SITE_URL}${page.koHref}`;
-
-  return {
-    title: page.metadataTitle,
-    description: page.metadataDescription,
-    alternates: {
-      canonical: enUrl,
-      languages: {
-        ko: koUrl,
-        en: enUrl
-      }
-    },
-    openGraph: {
-      title: page.metadataTitle,
-      description: page.metadataDescription,
-      url: enUrl,
-      type: "website",
-      locale: "en_US",
-      alternateLocale: ["ko_KR"]
-    }
-  };
+  const page = getEnglishDetailPage(slug);
+  if (!page) return {};
+  return pageMetadata(page.metadataTitle, page.metadataDescription, page.koHref, `/en/${slug}`, "en");
 }
 
 export default async function EnglishDetailPage({ params }: EnglishPageProps) {

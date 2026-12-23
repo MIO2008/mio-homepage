@@ -131,7 +131,7 @@ export const koHomeContent: HomeContent = {
     kicker: "PRODUCTS",
     label: "Products",
     cards: [
-      { title: "맞춤제작", summary: "고객 사양에 맞춘 광학 부품 제작", href: "/products/custom" },
+      { title: "맞춤제작", summary: "고객 사양에 맞춘 광학 부품 제작", href: "/technology/custom-production" },
       { title: "COATING", summary: "E-beam 기반 광학 박막 코팅", href: "/products/coating" },
       { title: "DICING", summary: "정밀 절단 및 규격 가공", href: "/products/dicing" }
     ]
@@ -140,7 +140,7 @@ export const koHomeContent: HomeContent = {
     kicker: "CONTACT",
     title: "문의하기",
     company: "(주)명인",
-    address: "주소 : 경기도 내삼미동 733-5 (주) 명인"
+    address: "주소 : 경기도 오산시 내삼미동 733-5 (주) 명인"
   }
 };
 
@@ -190,7 +190,7 @@ export const enHomeContent: HomeContent = {
     kicker: "PRODUCTS",
     label: "Products",
     cards: [
-      { title: "Custom Manufacturing", summary: "Optical components made to customer specifications", href: "/en/custom" },
+      { title: "Custom Manufacturing", summary: "Optical components made to customer specifications", href: "/en/custom-production" },
       { title: "COATING", summary: "E-Beam optical thin-film coating for optical components", href: "/en/coating" },
       { title: "DICING", summary: "Precision glass dicing and dimensional processing", href: "/en/dicing" }
     ]
